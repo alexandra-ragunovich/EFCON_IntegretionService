@@ -18,11 +18,9 @@ public class IntegrationController {
 
     @PostMapping("/tips")
     public TravelAdviceResponse getTravelTips(
-            @RequestBody FullRouteRequest routeRequest,
-            @RequestParam String month,
-            @RequestParam String year) {
+            @RequestBody FullRouteRequest routeRequest) {
 
-        return assistantService.generateTips(routeRequest, month,year);
+        return assistantService.generateTips(routeRequest);
     }
     @PostMapping ("/eco-calc")
     public EcoReportResponse calculateEcoFootPrint(

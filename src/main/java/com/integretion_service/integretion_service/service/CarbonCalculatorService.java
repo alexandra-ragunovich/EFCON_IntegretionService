@@ -18,6 +18,7 @@ public class CarbonCalculatorService {
 
         double totalCo2 = 0.0;
         List<String> segmentDetails = new ArrayList<>();
+        List<Double> segmentCo2Values = new ArrayList<>();
 
         for (RouteSegmentDto segment : routeRequest.getSegments()){
 
@@ -27,6 +28,7 @@ public class CarbonCalculatorService {
             );
 
             totalCo2 += segmentCo2;
+            segmentCo2Values.add(segmentCo2);
 
             segmentDetails.add(String.format(
                     "Тип: %s, Расстояние: %.1f км, CO2: %.2f кг",
@@ -39,6 +41,7 @@ public class CarbonCalculatorService {
         EcoReportResponse ecoReportResponse=new EcoReportResponse();
         ecoReportResponse.setTotalCo2Kg(totalCo2);
         ecoReportResponse.setSegmentDetails(segmentDetails);
+        ecoReportResponse.setSegmentCo2Values(segmentCo2Values);
         return ecoReportResponse;
     }
 

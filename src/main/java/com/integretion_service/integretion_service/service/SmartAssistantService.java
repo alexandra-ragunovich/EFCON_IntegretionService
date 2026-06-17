@@ -16,19 +16,19 @@ public class SmartAssistantService {
     private final AIIntegration deepSeekApi;
     private final ObjectMapper objectMapper;
 
-    public TravelAdviceResponse generateTips(FullRouteRequest routeRequest, String travelMonth, String year) {
+    public TravelAdviceResponse generateTips(FullRouteRequest routeRequest) {
 
         List<RouteSegmentDto> segments = routeRequest.getSegments();
         String finalCity = segments.get(segments.size() - 1).getToCity();
         String finalCountry = segments.get(segments.size() - 1).getToCountry();
 
         String prompt = String.format(
-                "Я еду в город %s, %s. Месяц: %s.Год: %s " +
+                "Я еду в город %s, %s." +
                         "Ответь СТРОГО в формате JSON с полями: " +
                         "packingList (массив строк, что следует не забыть с собой взять(3 важные вещи)), safetyTips (массив,на что следует обратить внимание в плане безопасности (3 важных совета)), " +
                         "weatherAdvice (строка), emergencyContacts (строка). " +
                         "Без markdown, только чистый JSON. ",
-                finalCity,finalCountry, travelMonth, year
+                finalCity,finalCountry
         );
 
         String aiResponse = deepSeekApi.askDeepSeek(prompt);

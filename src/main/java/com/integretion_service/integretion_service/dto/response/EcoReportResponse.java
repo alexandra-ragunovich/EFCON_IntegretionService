@@ -9,4 +9,5 @@ public class EcoReportResponse {
 
     private double totalCo2Kg;
     private List<String> segmentDetails;
+    private List<Double> segmentCo2Values;
 }
